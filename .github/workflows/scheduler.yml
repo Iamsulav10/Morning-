@@ -1,0 +1,23 @@
+name: Good Morning Scheduler
+
+on:
+  schedule:
+    - cron: '15 2 * * *'
+
+  workflow_dispatch:
+
+jobs:
+  morning-message:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run Python
+        run: python main.py
